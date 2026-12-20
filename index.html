@@ -271,7 +271,7 @@ let Q=null,io=null;
 async function loadQ(){
   if(Q){$("qlist").hidden=!$("qr").hidden;return}
   $("ql").textContent=tr_("loading");
-  try{await new Promise((ok,no)=>{const x=document.createElement("script");x.src="data/quran.js";x.onload=ok;x.onerror=no;document.head.append(x)});Q=window.QURAN;if(!Q)throw 0;$("ql").textContent="";$("qlist").hidden=false;$("qs").placeholder=tr_("srchS");qList()}
+  try{await new Promise((ok,no)=>{const x=document.createElement("script");x.src="quran.js";x.onload=ok;x.onerror=no;document.head.append(x)});Q=window.QURAN;if(!Q)throw 0;$("ql").textContent="";$("qlist").hidden=false;$("qs").placeholder=tr_("srchS");qList()}
   catch(e){$("ql").textContent=tr_("loadErr")}
 }
 $("qs").oninput=()=>Q&&qList();
